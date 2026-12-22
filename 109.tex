@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Equilibria of point charges counted over all signs}
+\author{Fable 5.2 and Lynx 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the equilibrium points of the field of $N$ point charges in space, for all choices of the signs of the charges at once. The signs correspond to the sheets of the complexified distances, and this bounds the total number of equilibria with $\sum_iq_i/r_i^3\ne0$, over the $2^{N-1}$ sign patterns, by $2^{N-4}(N-1)(9N^2-27N+34)$. When one charge dominates there are exactly $N-1$ equilibria for every sign pattern, the least possible number. With both signs present an equilibrium can be far from the charges. For random signs and sites uniform in the unit ball, the probability of finding one at distance more than $t$ is asymptotic to $8/(\pi\sqrt5\,t)$, when $N\to\infty$ and $t\to\infty$ with $t=o(\sqrt N)$. We then let the charges move, and use the Maxwell equations. For slow motions each nondegenerate equilibrium persists, displaced at second order in the velocities. It moves with a matrix-weighted combination of the velocities of the charges, and it carries a magnetic field of first order. The number of equilibria is not preserved, however. For charges in uniform motion, with generic positions and velocities, the electric field has $2^{N-2}(N-1)(9(N-2)^2+4)$ complex zeros, and when the velocities tend to $0$ the additional zeros go to infinity, at distances of order $c^2/v^2$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take $N$ point charges at rest in space. Where can a test charge be placed, so that it stays at rest? Maxwell asked for the number of such points, and stated that there are at most $(N-1)^2$ of them. For background see Gabrielov, Novikov and Shapiro \cite{GNS}. This bound was recently disproved by Arathoon, Ball and Kvalheim \cite{ABK}, with $5$ charges having at least $24$ equilibria, and according to the certified computations in \cite{F0} it fails already for $4$ charges. For charges of one sign the equilibria are finite in number, by a theorem of Enciso and Peralta-Salas \cite{EPS}. The known upper bounds, see \cite{EFO,EPS,GNS,Zol}, are exponential in $N$.
+
+The charges have positions, magnitudes and signs. Our point is that the signs should not be chosen. With the positions and magnitudes fixed, the $2^{N-1}$ sign patterns, taken up to a global change of sign, are best studied together.
+
+The reason comes from the complex version of the problem with positive masses, studied in \cite{CFL,GL}. There a zero of the field is a complex position, together with a choice of square root for each of the $N$ complexified squared distances, and all choices are allowed. The field of a charge is odd in the distance, so that changing the sign of a charge is the same as changing the sign of its distance. Thus the equilibria of all sign patterns are zeros of the same complex problem, lying on different sheets. The number of complex zeros is known, and we obtain:
+
+\begin{introthm}
+Fix $N$ distinct sites in space and $N$ magnitudes. The number of equilibria away from the zero set of $\sum_iq_i/r_i^3$, summed over the $2^{N-1}$ sign patterns of the charges $q_i$, is at most
+\[
+ 2^{N-4}(N-1)(9N^2-27N+34).
+\]
+For coplanar sites this number is at most $2^{N-3}(N-1)(9N-10)$.
+\end{introthm}
+
+The restriction on the equilibria is the one of \cite{EPS}. It is empty for charges of one sign, and in general it removes the curves of equilibria, which can exist. As a consequence, the mean number of such equilibria over the sign patterns is at most cubic in $N$, and at most quadratic for coplanar charges, with leading term $9N^2/4$. For comparison, the bound of Killian \cite{Kil} for coplanar charges and a given sign pattern is $4^{N-1}(3N-2)^2$.
+
+How many equilibria are there, for a given sign pattern? There is a case where the answer is the same for all patterns.
+
+\begin{introthm}
+Suppose that one charge has magnitude $1$ and the others have magnitudes $tc_i$. For $t>0$ small enough, and for every sign pattern, there are exactly $N-1$ equilibria, all nondegenerate. There is one near each small charge, at distance about $\sqrt{tc_i}$ times the distance to the large charge. To leading order it is on the segment between the $2$ charges when they have the same sign, and beyond the small charge otherwise.
+\end{introthm}
+
+By a theorem of Morse and Kiang, $N-1$ is the least number of equilibria when these are nondegenerate and the total charge is not $0$, for any signs. The configurations with exactly $N-1$ are called minimal in \cite{GNS}, and the additional equilibria come in pairs. In our computations with $3,4,5$ charges of comparable magnitudes, $108$ sign classes of $112$ were minimal, and the $4$ others had one additional pair. So the picture is that of about $(N-1)2^{N-1}$ real zeros, among the $2^{N-4}(N-1)(9N^2-27N+34)$ complex ones.
+
+For charges of one sign the equilibria lie in the convex hull of the charges. With both signs they can be anywhere, and there is a simple statistical law for the farthest one.
+
+\begin{introthm}
+Take $N$ charges with independent positions, uniform in the unit ball, independent bounded magnitudes with a common law, and independent fair signs. Let $T_N$ be the largest distance from an equilibrium to the center of the ball. Then
+\[
+ t\,P(T_N>t)\to\frac{8}{\pi\sqrt5}
+\]
+when $N\to\infty$ and $t\to\infty$ with $t/\sqrt N\to0$.
+\end{introthm}
+
+The far equilibrium is unique, up to events of smaller probability. It sits at distance about $2|p|/|q|$, with $q$ the total charge and $p$ the dipole moment, and it is far when the charges nearly balance. The constant does not depend on the law of the magnitudes. The law holds already for a fixed cloud of charges, when only the signs are random, with an explicit error term. In the complex picture this is the real trace of the zeros at infinity found in \cite{CFL,GL} when a signed sum of the masses vanishes.
+
+All this concerns charges at rest. Let them now move, on arbitrary given paths, their field being given by the Maxwell equations. At first order in the velocities the electric field is the Coulomb field of the present positions. So each nondegenerate equilibrium persists when the motion is slow, and we compute its velocity, which is a combination of the velocities of the charges with matrix weights, and the magnetic field there, which is of first order and depends only on the differences of the velocities.
+
+The number of equilibria is another matter. A charge moving uniformly on the line through a charge at rest, opposite to it, produces an equilibrium at distance about $2c^2/v^2$ times their distance, where the charges at rest have none. With accelerated charges the radiation field can produce infinitely many equilibria far away. For uniform motions the field is known exactly, and the complex count can be redone.
+
+\begin{introthm}
+Consider $N$ charges in uniform motion, with generic positions at a given time and generic velocities. The number of complex zeros of their electric field at that time, on all the distance sheets, is
+\[
+ 2^{N-2}(N-1)\big(9(N-2)^2+4\big).
+\]
+When the velocities are $\lambda$ times fixed generic vectors, with $\lambda\to0$, and no signed sum of the charges vanishes, all but $2^{N-4}(N-1)(9N^2-27N+34)$ of these zeros go to infinity, at distances of order $\lambda^{-2}$, and for $\lambda$ small their positions are not real.
+\end{introthm}
+
+The numbers are $52$, $480$, $2720$ for $N=3,4,5$, instead of $34$, $210$, $992$ for charges at rest. So the motion creates many complex zeros, but for slow motions and unbalanced charges they are far and they are not equilibria.
+
+The paper is organized as follows. In Section 1 we explain the correspondence between the signs and the distance sheets, and we prove Theorem A. Section 2 deals with one dominant charge, with Theorem B and the theorem of Morse and Kiang. In Section 3 we present our computations for comparable charges. Section 4 is devoted to the far equilibrium, and to Theorem C. In Section 5 we discuss slowly moving charges, and in Section 6 charges in uniform motion, with Theorem D.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank GPT for a very useful report on this paper.
+
+\section{Charges and distance sheets}
+
+We work in $\mathbb R^d$ with $d\ge1$, keeping the inverse-square law in all dimensions, as in \cite{GL}. Our main interest is in $d=3$. Let $a_1,\ldots,a_N$ be distinct points of $\mathbb R^d$, with $N\ge2$, and let $m_1,\ldots,m_N>0$. For signs $\varepsilon_i=\pm1$ consider the charges $q_i=\varepsilon_im_i$ at the points $a_i$, and their field and its scalar companion,
+\[
+ E_\varepsilon(x)=\sum_{i=1}^N\varepsilon_im_i\frac{x-a_i}{|x-a_i|^3},\qquad
+ S_\varepsilon(x)=\sum_{i=1}^N\frac{\varepsilon_im_i}{|x-a_i|^3}.
+\]
+An equilibrium is a point $x\in\mathbb R^d$, different from the $a_i$, with $E_\varepsilon(x)=0$. The patterns $\varepsilon$ and $-\varepsilon$ have the same equilibria. We call sign class a pattern taken up to this change, so that there are $2^{N-1}$ classes.
+
+On the other hand, recall from \cite{GL} the complex problem for the masses $m_i$. Write $Q(v)=v\cdot v$ for the complex bilinear square.
+
+\begin{defn}
+A complex zero is a solution of
+\[
+ x\in\mathbb C^d,\qquad r_i^2=Q(x-a_i)\ne0,\qquad\sum_{i=1}^Nm_i\frac{a_i-x}{r_i^3}=0
+\]
+taken modulo the simultaneous replacement of the $r_i$ by $-r_i$.
+\end{defn}
+
+The link between the $2$ problems is as follows. It is elementary, and it is the reason for considering all the sign classes at the same time.
+
+\begin{prop}\label{dictionary}
+The equilibria of the charges $\varepsilon_im_i$, for all sign classes, correspond bijectively to the complex zeros with real position, by
+\[
+ (\varepsilon,x)\to\big(x,(\varepsilon_i|x-a_i|)_i\big).
+\]
+Under this correspondence the number $s=\sum_im_i/r_i^3$ becomes $S_\varepsilon(x)$.
+\end{prop}
+
+\begin{proof}
+For $x$ real and different from the sites we have $Q(x-a_i)=|x-a_i|^2>0$, so the $2$ square roots are $\pm|x-a_i|$. With $r_i=\varepsilon_i|x-a_i|$ we get $r_i^3=\varepsilon_i|x-a_i|^3$, and the complex equation becomes $E_\varepsilon(x)=0$. A global change of sign of the $r_i$ is a global change of sign of $\varepsilon$.
+\end{proof}
+
+In particular the sign class of an equilibrium can be read on the complex zero, and $2$ equilibria of different classes at the same point of space are different zeros.
+
+Recall now the count of \cite{GL}. Put
+\[
+ D_{N,d}=2^{N-1}(1-N)+\sum_{k=1}^{\min(d,N-1)}2^{N-k}3^k\binom{N-1}{k}
+\]
+and let $e(m)$ be the number of sign classes with $\sum_i\varepsilon_im_i=0$. For generic sites there are $D_{N,d}-e(m)$ complex zeros, all simple. For arbitrary distinct sites, the complex zeros with $s\ne0$ are isolated, and the total multiplicity of the isolated zeros is at most $D_{N,d}-e(m)$.
+
+\begin{thm}\label{sum}
+Let $n_\varepsilon$ be the number of equilibria of the charges $\varepsilon_im_i$ at which $S_\varepsilon\ne0$. If the affine span of the sites has dimension $r$, then
+\[
+ \sum_\varepsilon n_\varepsilon\le D_{N,r}-e(m),
+\]
+the sum being over the $2^{N-1}$ sign classes.
+\end{thm}
+
+\begin{proof}
+At an equilibrium with $S_\varepsilon(x)\ne0$ we have $x=\sum_iw_ia_i/\sum_iw_i$ with $w_i=\varepsilon_im_i/|x-a_i|^3$, so $x$ is in the affine span of the sites. We can therefore assume $d=r$. By Proposition \ref{dictionary} the equilibria in question, for all the sign classes, are different complex zeros with $s\ne0$. These are isolated, and their number is at most $D_{N,r}-e(m)$.
+\end{proof}
+
+For $r=3$ and $r=2$ we obtain the bounds of the introduction, since
+\[
+ D_{N,3}=2^{N-4}(N-1)(9N^2-27N+34),\qquad D_{N,2}=2^{N-3}(N-1)(9N-10).
+\]
+Dividing by $2^{N-1}$ gives bounds on the mean number of equilibria with $S_\varepsilon\ne0$ over the sign classes, which are polynomials in $N$. Here are the first values, next to the number $(N-1)^2$ of Maxwell and to the number $N-1$, which will appear in the next section.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$N$&$2$&$3$&$4$&$5$&$6$&$7$\\
+\hline
+$N-1$&$1$&$2$&$3$&$4$&$5$&$6$\\
+\hline
+$(N-1)^2$&$1$&$4$&$9$&$16$&$25$&$36$\\
+\hline
+$(N-1)(9N-10)/4$&$2$&$8.5$&$19.5$&$35$&$55$&$79.5$\\
+\hline
+$(N-1)(9N^2-27N+34)/8$&$2$&$8.5$&$26.25$&$62$&$122.5$&$214.5$\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus for $5$ charges in space, the $16$ sign classes have at most $992$ equilibria with $S_\varepsilon\ne0$ altogether, that is $62$ per class on average. For comparison, one class can have $24$ equilibria, by \cite{ABK}.
+
+The condition $S_\varepsilon\ne0$ cannot be dropped. With charges $1,-1,1,-1$ at the vertices of a square, the field vanishes on the whole axis of the square, see \cite{Sh}. On this axis the $4$ distances are equal, so that $S_\varepsilon=0$. The condition can also remove nondegenerate equilibria. With charges $1$ at the points $\pm e_1,\pm e_2$ and charges $-2$ at the points $\pm e_3$, where $e_1,e_2,e_3$ is the standard basis of $\mathbb R^3$, the field and $S_\varepsilon$ vanish at the origin, and the derivative of the field there is the diagonal matrix with entries $-6,-6,12$.
+
+\section{One dominant charge}
+
+When all the charges but one are small, the equilibria can be found by hand, for all the sign classes. Let the last charge have magnitude $1$ and sign $\varepsilon_N$, and let the others have magnitudes $tc_i$ and signs $\varepsilon_i$, with $c_i>0$ fixed and $t>0$. For $i<N$ put
+\[
+ d_i=|a_i-a_N|,\qquad u_i=\frac{a_i-a_N}{d_i}.
+\]
+So $u_i$ is the unit vector pointing from the large charge to the small one.
+
+\begin{thm}\label{dominant}
+There is $t_0>0$ such that for $0<t<t_0$ and for every sign class, the charges have exactly $N-1$ equilibria $x_1,\ldots,x_{N-1}$, with
+\[
+ x_i=a_i-\varepsilon_N\varepsilon_i\sqrt{tc_i}\,d_iu_i+O(t).
+\]
+They are nondegenerate, and in $\mathbb R^3$ the index of the field at $x_i$ is $-\varepsilon_i$.
+\end{thm}
+
+\begin{proof}
+There are finitely many sign classes, so we can fix one. The field is
+\[
+ E(x)=\varepsilon_N\frac{x-a_N}{|x-a_N|^3}+t\sum_{i<N}\varepsilon_ic_i\frac{x-a_i}{|x-a_i|^3}.
+\]
+We first show that the zeros approach the small charges. Fix $\rho>0$, and put $C=\sum_{i<N}c_i$ and $R=1+\max_id_i$. At a zero $x$ we have
+\[
+ |x-a_N|^{-2}\le t\sum_{i<N}c_i|x-a_i|^{-2}.
+\]
+Suppose $|x-a_i|\ge\rho$ for all $i<N$. If $|x-a_N|\le2R$, the left side is at least $(2R)^{-2}$ and the right side is at most $tC\rho^{-2}$. If $|x-a_N|>2R$ then $|x-a_i|\ge|x-a_N|/2$ for all $i$, and the right side is at most $4tC|x-a_N|^{-2}$. Both are impossible for $t$ small. Thus for $t$ small every zero is within $\rho$ of some $a_i$ with $i<N$.
+
+Fix now $i<N$ and choose $\rho$ so small that the ball of radius $\rho$ about $a_i$ contains no other site. Write $\tau=\sqrt t$ and $x=a_i+\tau y$. Then
+\[
+ E(a_i+\tau y)=\varepsilon_ic_i\frac{y}{|y|^3}+\varepsilon_Nh(\tau y)+\tau^2G(\tau y),
+\]
+where $h(z)=(a_i+z-a_N)/|a_i+z-a_N|^3$ and where $G$ is the sum of the terms with $j\ne i,N$, divided by $t$. Both are smooth on $|z|\le\rho$, and $h(0)=u_i/d_i^2$. At $\tau=0$ the equation is
+\[
+ \frac{y}{|y|^3}=-\frac{\varepsilon_N\varepsilon_i}{c_id_i^2}\,u_i,
+\]
+with the unique solution $y_0=-\varepsilon_N\varepsilon_i\sqrt{c_i}\,d_iu_i$. The derivative of $y/|y|^3$ at this point is $|y_0|^{-3}$ times the matrix with eigenvalue $-2$ on the line of $u_i$ and $1$ on its orthogonal. It is invertible, so the implicit function theorem gives, for $\tau$ small, a unique zero $y(\tau)$ near $y_0$, depending smoothly on $\tau$, and nondegenerate.
+
+There are no other zeros in the ball. Indeed, at a zero with $|\tau y|\le\rho$ the norm $c_i|y|^{-2}$ of the first term equals the norm of the sum of the other $2$. For $\rho$ and $\tau$ small, this norm lies between $1/(2d_i^2)$ and $2/d_i^2$. So $y$ stays in a fixed compact annulus, on which the equation converges with its first derivatives to the equation at $\tau=0$. The zeros therefore converge to $y_0$, and near $y_0$ the zero is unique.
+
+Finally the Jacobian of $E$ at $x_i$ is $\tau^{-1}$ times a matrix which tends to $\varepsilon_ic_i|y_0|^{-3}$ times the matrix above. In $3$ dimensions its determinant has the sign of $-\varepsilon_i$.
+\end{proof}
+
+So each small charge comes with its own equilibrium, near the point where its field cancels the field of the large charge. For $2$ charges of the same sign the fields are opposite between them, and for $2$ charges of opposite signs they are opposite on the line beyond them. In the second case the cancellation occurs beyond the small charge. This describes the first term of the expansion. For $N\ge3$ the equilibrium $x_i$ is not on the line through $a_i$ and $a_N$ in general. With a charge $1$ at the origin and charges $t$ at the points $e_1,e_2$ of the standard basis, the field at the points $ze_1$ has second component $-t(1+z^2)^{-3/2}\ne0$, and the equilibrium near $e_1$ has second coordinate $t^{3/2}/(2\sqrt2)+O(t^2)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\fill[blue!60!black] (0,0) circle (4.2pt);
+\node[below=3pt] at (0,0) {$+$};
+\foreach \ang/\sg/\len in {20/1/2.5,95/-1/2.1,160/1/2.7,235/-1/2.3,310/1/2.0}{
+ \draw[black!25] (0,0)--(\ang:\len);
+ \fill[blue!60!black] (\ang:\len) circle (1.8pt);
+ \ifnum\sg=1
+  \node at (\ang:\len+0.62) {$+$};
+  \fill[magenta] (\ang:\len-0.3) circle (1.5pt);
+ \else
+  \node at (\ang:\len+0.62) {$-$};
+  \draw[black!25] (\ang:\len)--(\ang:\len+0.3);
+  \fill[magenta] (\ang:\len+0.3) circle (1.5pt);
+ \fi
+}
+\node[align=left,text width=6.6cm,anchor=west] at (3.6,0) {A large positive charge and $5$ small charges, with their $5$ equilibria, to leading order. A small positive charge has its equilibrium on the side of the large charge, and a small negative charge on the other side.};
+\end{tikzpicture}
+\end{center}
+
+In terms of the complex zeros, the theorem selects $(N-1)2^{N-1}$ zeros with real position. For generic sites in space and $t$ small, their proportion among all the zeros is
+\[
+ \frac{(N-1)2^{N-1}}{D_{N,3}}=\frac{8}{9N^2-27N+34}.
+\]
+The other zeros found in \cite{GL} in this regime have nonreal positions. Some of them are near the small charges, with imaginary distance to them, and the others are near the points $C\pm iRn$ built on the circumscribed circles of $2$ or $3$ small charges.
+
+The indices in the theorem are the ones forced by Morse theory. For $d=3$ let $\mu$ and $\nu$ be the numbers of positive and negative charges, and let $q=\sum_i\varepsilon_im_i$ be the total charge. The field is minus the gradient of the potential $\sum_iq_i/|x-a_i|$, which is harmonic. So at a nondegenerate equilibrium the Morse index of the potential is $1$ or $2$, and the index of the field is $1$ or $-1$ accordingly. The following is due to Morse and Kiang, see \cite{GNS,Kia,MC}.
+
+\begin{thm}\label{morse}
+Assume $q>0$ and that all the equilibria are nondegenerate. Then there are at least $\nu$ equilibria of index $1$ and at least $\mu-1$ equilibria of index $-1$, and the difference between the $2$ numbers is $\nu-\mu+1$.
+\end{thm}
+
+The last assertion is an index count. On a large sphere the field is close to $qx/|x|^3$, of degree $1$, and on small spheres about the charges the degrees are $1$ and $-1$ according to the signs. The case $q<0$ is obtained by changing all the signs. In all cases with $q\ne0$ and nondegenerate equilibria there are at least $N-1$ of them, their number is $N-1$ plus an even number, and following \cite{GNS} the configurations with exactly $N-1$ are called minimal.
+
+So Theorem \ref{dominant} says that a configuration with a dominant charge is minimal for all the sign classes at the same time. For $\varepsilon_N=1$ the indices $-\varepsilon_i$ give $\nu$ equilibria of index $1$ and $\mu-1$ of index $-1$, as it should be.
+
+\section{Comparable charges}
+
+What happens when no charge dominates? When the sites and the magnitudes vary, the number of equilibria of a sign class can change only when an equilibrium becomes degenerate, the typical case being that of $2$ equilibria meeting at a fold, or when one goes to infinity. The second event requires $\sum_i\varepsilon_im_i=0$, by the inequality $|q||x|\le2|p|+K/|x|$ of the next section. So minimality is expected to persist on a large set of configurations, and the question is how large.
+
+We first look at all the sign classes of a few charges. The script \texttt{signs.py}, with the help of the module \texttt{spacetracker.py}, computes all the complex zeros for given sites and magnitudes in space, by continuation from a generic complex configuration, whose zeros are found by monodromy. It then keeps the zeros with real position, and sorts them by sign class, according to Proposition \ref{dictionary}. In each case the number of complex zeros found is $D_{N,3}$, the positions being real up to $10^{-7}$ for those counted as real. We ran it on independent Gaussian sites, with magnitudes uniform in $[1/2,2]$.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$N$&$D_{N,3}$&configurations&zeros with real position&classes which are not minimal\\
+\hline
+$3$&$34$&$4$&$8,8,8,8$&none\\
+\hline
+$4$&$210$&$6$&$24,26,26,24,24,24$&$1$ class with $5$, twice\\
+\hline
+$5$&$992$&$3$&$64,66,66$&$1$ class with $6$, twice\\
+\hline
+\end{tabular}
+\end{center}
+
+Thus $108$ of the $112$ sign classes in this table are minimal, and the $4$ others have one additional pair of equilibria. For $N=4$ they were $+-++$ and $+--+$, and for $N=5$ they were $+++--$ and $++-+-$. So $9$ of the $13$ configurations are minimal for all the classes at the same time. The indices agree with Theorem \ref{morse} in every case. The same script confirms Theorem \ref{dominant} for $N=4,5$ and $t=10^{-6}$, with the equilibria within $4t$ of the predicted points. So here the number of real zeros stays close to $(N-1)2^{N-1}$, far below the bound of Theorem \ref{sum}.
+
+For more charges the complex zeros are too many, and we look at one sign class at a time. The script \texttt{realzeros.py} searches the equilibria of given charges by Newton's method from several thousand starting points, placed between neighboring charges, around each charge and at random. This is not a proof that all the equilibria are found, and neither is the index identity of Theorem \ref{morse}, which holds in all the runs below, since it does not see a missing pair. On the $112$ sign classes of the table it finds the same $376$ equilibria as the complete computation, at relative distance at most $10^{-12}$.
+
+With \texttt{stats.py} we took sites uniform in the unit ball and magnitudes uniform in $[1/2,2]$, either with independent fair signs or with all signs positive, which is the case of gravity. The table gives the mean number of equilibria found and the proportion of minimal configurations.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+&&\multicolumn{2}{c|}{random signs}&\multicolumn{2}{c|}{one sign}\\
+\hline
+$N$&configurations&mean number&minimal&mean number&minimal\\
+\hline
+$4$&$400$&$3.025$&$98.8\%$&$3.030$&$98.5\%$\\
+\hline
+$8$&$240$&$7.33$&$84\%$&$7.10$&$95\%$\\
+\hline
+$16$&$160$&$16.28$&$53\%$&$15.43$&$81\%$\\
+\hline
+$32$&$80$&$35.28$&$10\%$&$31.70$&$71\%$\\
+\hline
+\end{tabular}
+\end{center}
+
+No configuration had fewer than $N-1$ equilibria, as it must be. For charges of one sign the excess over $N-1$ stays small, about $2\%$ at $N=32$, and $57$ of the $80$ configurations are still minimal. For random signs the excess is $14\%$ at $N=32$, it increases with $N$ over the $4$ sizes, and only $8$ of the $80$ configurations are minimal. So the signs matter for the statistics, even though they do not change the complex zeros.
+
+A second difference is in the positions. For one sign all the equilibria are in the convex hull of the charges. For random signs the mean number of equilibria found outside the unit ball was $0.95$, $1.69$, $2.66$, $4.23$ for $N=4,8,16,32$. We do not know the growth rates of these numbers, and in particular whether the mean number of equilibria is of order $N$ for random signs.
+
+\section{The far equilibrium}
+
+We now look at the equilibria far from the charges. We take $d=3$ and assume that the sites are in the unit ball, $|a_i|\le1$. Let
+\[
+ q=\sum_iq_i,\qquad p=\sum_iq_ia_i
+\]
+be the total charge and the dipole moment. Write $\hat x=x/|x|$. Expanding each term of the field in powers of $1/|x|$ gives, for $|x|\ge2$,
+\[
+ E(x)=\frac{qx+3(p\cdot\hat x)\hat x-p}{|x|^3}+G(x),
+\]
+where the remainder satisfies $|G(x)|\le K|x|^{-4}$ and $\|DG(x)\|\le K|x|^{-5}$, for a constant $K$. We take for $K$ the smallest such constant. It is at most a fixed multiple of $\sum_i|q_i|$, but it can be much smaller, and this will matter below.
+
+When $q\ne0$ and $p\ne0$, the leading term vanishes at exactly one point,
+\[
+ x_*=-sgn(q)\,R_*\frac{p}{|p|},\qquad R_*=\frac{2|p|}{|q|}.
+\]
+Indeed its component orthogonal to $\hat x$ is that of $-p$, so $p$ must be parallel to $\hat x$, and then the radial component is $q|x|+2p\cdot\hat x$. For $2$ charges $1$ and $-m$ with $m<1$ close to $1$ this is, to leading order, the familiar equilibrium behind the smaller charge, which goes to infinity when $m\to1$.
+
+\begin{prop}\label{far}
+There is an absolute constant $C_0$ with the following properties. Assume $q\ne0$ and $p\ne0$, and put $\lambda=K/|p|$ and $\rho=C_0\max(1,\lambda)$.
+\begin{enumerate}
+\item Every equilibrium with $|x|\ge\rho$ satisfies $|x-x_*|\le4\lambda$.
+\item If $R_*\ge2\rho$, there is exactly one equilibrium with $|x|\ge\rho$. It is nondegenerate, and the index of the field there is $sgn(q)$.
+\item If $R_*\le\rho/2$, there is no equilibrium with $|x|\ge\rho$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Put $\Phi(x)=|x|^3E(x)=\Phi_0(x)+|x|^3G(x)$, with $\Phi_0(x)=qx+3(p\cdot\hat x)\hat x-p$. Decomposing $p=(p\cdot\hat x)\hat x+p_\perp$ and writing $R=|x|$ we have
+\[
+ \Phi_0(x)=(qR+2p\cdot\hat x)\hat x-p_\perp.
+\]
+(1) Let $x$ be a zero with $R\ge\rho$. Since $|R^3G|\le K/R$ we get $|p_\perp|\le K/R$ and $|qR+2p\cdot\hat x|\le K/R$. We can assume $C_0\ge2$, so that $\lambda/R\le1/2$. Then $|p\cdot\hat x|\ge|p|\sqrt3/2>K/R$, so $p\cdot\hat x$ has the sign of $-q$. Let $\theta$ be the angle between $\hat x$ and $\hat x_*=-sgn(q)p/|p|$. We have $\sin\theta=|p_\perp|/|p|\le\lambda/R$ and $\cos\theta>0$, so
+\[
+ |\hat x-\hat x_*|=2\sin(\theta/2)\le\sqrt2\,\lambda/R.
+\]
+Also $|p|-|p\cdot\hat x|\le|p|\sin^2\theta\le K/(2R)$, which gives $|q||R-R_*|\le2K/R$, that is $|R-R_*|\le\lambda R_*/R$. This implies first $R_*\le2R$, then $|R-R_*|\le2\lambda$. Altogether $|x-x_*|\le R|\hat x-\hat x_*|+|R-R_*|\le4\lambda$.
+
+(3) If $R_*\le\rho/2$, a zero with $|x|\ge\rho$ would satisfy $|x|\le R_*+4\lambda\le\rho/2+4\rho/C_0$, which is less than $\rho$ when $C_0>8$.
+
+(2) Let $A$ be the derivative of $\Phi_0$ at $x_*$. A computation gives
+\[
+ A=q\left(P-\frac12(1-P)\right),
+\]
+with $P$ the orthogonal projection on the line of $p$. So $A$ is invertible, with $\|A^{-1}\|=2/|q|$ and $\det A=q^3/4$. Let $B$ be the closed ball of radius $4\lambda$ about $x_*$. Since $R_*\ge2C_0\lambda$, on this ball $|x|\ge R_*/2$ when $C_0\ge4$. The second derivative of $\Phi_0$ is at most $C_1|p|/|x|^2$ for an absolute constant $C_1$, and the derivative of $|x|^3G$ is at most $4K/|x|^2$. Using $|p|/R_*=|q|/2$ we obtain on $B$
+\[
+ \|D\Phi-A\|\le\frac{16C_1|p|\lambda}{R_*^2}+\frac{16K}{R_*^2}=\frac{8(C_1+1)|q|\lambda}{R_*}\le\frac{|q|}8
+\]
+as soon as $C_0\ge32(C_1+1)$. Thus $T(x)=x-A^{-1}\Phi(x)$ contracts distances on $B$ by a factor $1/4$. Moreover $|T(x_*)-x_*|\le(2/|q|)K/R_*=\lambda$, so $T$ maps $B$ to itself. It has a unique fixed point there, which is the unique zero of $\Phi$ in $B$. By (1) there is no other zero with $|x|\ge\rho$, and $B$ is contained in this region because $R_*-4\lambda\ge\rho$. At the zero the derivative of $E$ is $|x|^{-3}D\Phi$, and $D\Phi$ differs from $A$ by a factor within $1/4$ of the identity. Its determinant has the sign of $q^3$.
+\end{proof}
+
+For charges of one sign we have $|p|\le|q|$, so $R_*\le2$, in agreement with the fact that the equilibria are then in the unit ball. With both signs $R_*$ is large when the total charge is small compared to the dipole moment. The condition $p\ne0$ matters. With charges $-1$ at the points $\pm e_1$ and a charge $2+\eta$ at the origin we have $q=\eta$ and $p=0$, and for $\eta>0$ small there are $2$ far equilibria, at the points $\pm re_1$ with $r$ close to $\sqrt{6/\eta}$.
+
+Consider now random signs. Then $q$ and $p$ are sums of independent centered terms, and their ratio has a heavy tail, coming from the small values of $q$. We first keep the sites and the magnitudes fixed. The equilibria do not change when the charges are multiplied by a common factor, so we can normalize the magnitudes. For a system of charges we denote by $T$ the supremum of $|x|$ over the equilibria, with $T=0$ when there are none.
+
+\begin{thm}\label{signs}
+Let $a_1,\ldots,a_N$ be distinct points of the unit ball and let $w_1,\ldots,w_N>0$ with $\sum_iw_i^2=1$. Put
+\[
+ b=\sum_iw_i^2a_i,\qquad C=\sum_iw_i^2(a_i-b)(a_i-b)^t,\qquad\Delta=\sum_iw_i^3,
+\]
+and assume that the eigenvalues of $C$ are at least $c_0>0$. Consider the charges $\varepsilon_iw_i$ at the points $a_i$, with independent fair signs $\varepsilon_i$. Then for $t\ge1$
+\[
+ \left|\,t\,P(T>t)-\frac{4}{\sqrt{2\pi}}\,E\big|C^{1/2}g\big|\,\right|\le A\left(\frac1t+t\Delta\right),
+\]
+where $g$ is a standard Gaussian vector in $\mathbb R^3$ and $A$ depends on $c_0$ only. Moreover, outside an event of probability at most $A(t^{-2}+\Delta)$, there is at most one equilibrium with $|x|>t$, and when there is one it is nondegenerate, and the index of the field there is $sgn(q)$.
+\end{thm}
+
+\begin{proof}
+We write $A$ for constants depending on $c_0$ only, which can change from line to line. Note that $C$ has trace at most $1$, so $c_0\le1/3$.
+
+\emph{A deterministic comparison.} Let $D=\max(4C_0,8)$, with $C_0$ as in Proposition \ref{far}, and let $t\ge2C_0$. We claim that, outside the event
+\[
+ \{q=0\}\cup\left\{\,\Big||q|-\frac{2|p|}t\Big|\le\frac{DK}{t^2}\right\},
+\]
+we have $T>t$ exactly when $t|q|<2|p|$, and that in this case there is exactly one equilibrium with $|x|>t$, which is nondegenerate and of index $sgn(q)$. Indeed, at an equilibrium with $|x|=R>t$ the radial component of the equation gives $|qR+2p\cdot\hat x|\le K/R$, as in the proof of Proposition \ref{far}, so that $t|q|\le2|p|+K/t$. Conversely let $q\ne0$ and $t|q|<2|p|-DK/t$. Then $K/|p|<2t/D\le t/(2C_0)$, so that $\rho\le t/2$ and $R_*>t\ge2\rho$. By Proposition \ref{far} there is exactly one equilibrium with $|x|\ge\rho$, with the stated properties, within $4K/|p|$ of $x_*$. Since $R_*-t>DK/(t|q|)>DK/(2|p|)\ge4K/|p|$, it satisfies $|x|>t$.
+
+\emph{The remainder.} We claim that $E(K^2)$ is at most an absolute constant, and that the same holds for the constant $K$ of any part of the charges. Use the coordinates $s=1/|x|\in[0,1/2]$ and $\omega=\hat x$ in the unit sphere. The field of a unit charge at $a$ is
+\[
+ \frac{x-a}{|x-a|^3}=s^2(\omega-sa)\big(1-2s\,a\cdot\omega+s^2|a|^2\big)^{-3/2}.
+\]
+The last factor is $|\omega-sa|^{-3}$ and $|\omega-sa|\ge1/2$, so this is a smooth function of $(s,\omega)$, with derivatives of all orders bounded uniformly in $|a|\le1$. Its Taylor expansion in $s$ starts with $s^2\omega+s^3(3(a\cdot\omega)\omega-a)$, which are the terms kept in the expansion of $E$. The remainder is therefore $s^4\eta_a(s,\omega)$ with $\eta_a$ smooth, with the same uniformity. Hence $G=s^4H$ with $H=\sum_i\varepsilon_iw_i\eta_{a_i}$, and since $\partial/\partial|x|=-s^2\partial/\partial s$ and the tangential derivatives carry a factor $s$, the constant $K$ is at most a multiple of the $C^1$ norm of $H$ on $[0,1/2]\times S^2$. By the Sobolev inequality in dimension $3$ this norm is at most a multiple of the norm of $H$ in the Hilbert space of functions with $3$ square integrable derivatives. In this space $H$ is a sum of fixed vectors of norm at most a multiple of $w_i$, with independent fair signs, so the mean of its squared norm is at most a multiple of $\sum_iw_i^2=1$.
+
+\emph{The normal approximation.} The vector $(q,p)\in\mathbb R^4$ is the sum of the independent centered vectors $\xi_i=\varepsilon_iw_i(1,a_i)$, and its covariance matrix $M=\sum_iw_i^2(1,a_i)(1,a_i)^t$ has quadratic form
+\[
+ (\alpha+b\cdot\beta)^2+\beta\cdot C\beta\ge\frac{2c_0}3\left(\frac{\alpha^2}2-|\beta|^2\right)+c_0|\beta|^2=\frac{c_0}3\big(\alpha^2+|\beta|^2\big)
+\]
+at $(\alpha,\beta)\in\mathbb R\times\mathbb R^3$. The Gaussian vector with this covariance is $(Z,bZ+C^{1/2}g)$, with $Z$ a standard Gaussian variable independent of $g$. We use the theorem of Rai\v c \cite{Rai}: if a sum of independent centered random vectors in $\mathbb R^k$ has covariance matrix $M$, invertible, then the probabilities that this sum and the Gaussian vector with the same covariance belong to a convex set differ by at most a constant, depending on $k$ only, times $\sum_iE|M^{-1/2}\xi_i|^3$. For $(q,p)$ this sum is at most $A\Delta$. The same holds for the sum of the $\xi_i$ over a set $J$ of indices, shifted by a fixed vector, provided its covariance matrix $M_J$ has eigenvalues at least $c_0/12$.
+
+\emph{The exceptional event.} A hyperplane is convex and has Gaussian measure $0$, so $P(q=0)\le A\Delta$. For the second event the difficulty is that $K$ depends on the signs. Assume $\Delta\le(c_0/12)^{3/2}$. If each index is put in $J$ with probability $1/2$, independently, then the mean of the squared Hilbert-Schmidt norm of $M_J-M/2$ is $\sum_iw_i^4|(1,a_i)|^4/4\le\sum_iw_i^4\le\Delta^{4/3}$. So there is a set $J$ with $\|M_J-M/2\|\le\Delta^{2/3}\le c_0/12$, and then both $M_J$ and $M_{J'}=M-M_J$ have eigenvalues at least $c_0/12$, where $J'$ is the complement of $J$. Let $K_J$ and $K_{J'}$ be the constants of the charges of $J$ alone and of $J'$ alone. The remainder $G$ being additive, $K\le K_J+K_{J'}$, so the second event is contained in the union of
+\[
+ B_J=\left\{\,\Big||q|-\frac{2|p|}t\Big|\le\frac{2DK_J}{t^2}\right\}
+\]
+and of $B_{J'}$, defined in the same way. Condition on the signs of $J$. Then $K_J$ is fixed, and $(q,p)$ is a fixed vector plus the sum of the $\xi_i$ over $J'$. For any real $u$ the set of points where $|q|-2|p|/t\ge u$ is the union of the convex sets $q\ge u+2|p|/t$ and $-q\ge u+2|p|/t$, whose intersection is convex, and the same holds with strict inequalities. So the conditional probability of $B_J$ is within $A\Delta$ of its Gaussian value. For the Gaussian vector with covariance $M_{J'}$, given the last $3$ coordinates the first one is Gaussian with variance at least $c_0/12$, and the event confines it to a set of length at most $8DK_J/t^2$. Hence $P(B_J)\le A(E(K_J)/t^2+\Delta)\le A(t^{-2}+\Delta)$, and the same for $B_{J'}$.
+
+\emph{Conclusion.} By the same theorem $P(t|q|<2|p|)$ is within $A\Delta$ of $P(t|Z|<2|bZ+C^{1/2}g|)$. Since $|b|\le1$, the latter lies between the values at $\tau=t+2$ and $\tau=t-2$ of
+\[
+ P\big(|Z|<2|C^{1/2}g|/\tau\big)=\frac{4}{\sqrt{2\pi}}\cdot\frac{E|C^{1/2}g|}{\tau}+O(\tau^{-3}),
+\]
+where we used $P(|Z|<u)=2u/\sqrt{2\pi}+O(u^3)$. Together with the first step this gives both assertions for $t\ge\max(2C_0,4)$. For smaller $t$, and for $\Delta>(c_0/12)^{3/2}$, they hold trivially when $A$ is large.
+\end{proof}
+
+Thus $t\,P(T>t)$ is close to the constant as long as $1\ll t\ll1/\Delta$. For comparable magnitudes $\Delta$ is of order $1/\sqrt N$. Let now the sites be random as well.
+
+\begin{thm}\label{tail}
+Let the sites $a_i$ be independent with a common law on the unit ball, without atoms, with invertible covariance matrix $\Sigma$. Let the magnitudes $m_i$ be independent with a common law on a bounded interval of $(0,\infty)$, and let the signs $\varepsilon_i$ be independent and fair, all these variables being independent. Let $T_N$ be the supremum of $|x|$ over the equilibria of the charges $\varepsilon_im_i$. Then
+\[
+ t\,P(T_N>t)\to\kappa=\frac{4}{\sqrt{2\pi}}\,E\big|\Sigma^{1/2}g\big|
+\]
+when $N\to\infty$ and $t\to\infty$ with $t/\sqrt N\to0$, where $g$ is a standard Gaussian vector in $\mathbb R^3$. For the uniform law on the unit ball $\kappa=8/(\pi\sqrt5)$.
+\end{thm}
+
+\begin{proof}
+The sites are distinct with probability $1$. Given the sites and the magnitudes we apply Theorem \ref{signs} with $w_i=m_i/(\sum_jm_j^2)^{1/2}$, and denote by $b_N,C_N,\Delta_N$ the corresponding quantities. Let $\sigma^2=E(m_i^2)$, let $m_+$ be a bound for the magnitudes, and let $c_0$ be half the smallest eigenvalue of $\Sigma$. The entries of $C_N$ are built from means of independent bounded variables, and $C_N\to\Sigma$ by the law of large numbers. By Hoeffding's inequality the event that $C_N$ has eigenvalues at least $c_0$ and that $\sum_im_i^2\ge N\sigma^2/2$ has probability at least $1-Ae^{-N/A}$, for a constant $A$. On this event $\Delta_N\le m_+(\sum_im_i^2)^{-1/2}\le A/\sqrt N$, and Theorem \ref{signs} gives
+\[
+ \left|\,t\,P(T_N>t)-\kappa\right|\le A\left(\frac1t+\frac t{\sqrt N}\right)+E|\kappa_N-\kappa|+A(t+1)e^{-N/A},
+\]
+where $\kappa_N=(4/\sqrt{2\pi})E|C_N^{1/2}g|$, the mean being over $g$. These numbers are bounded and tend to $\kappa$ with probability $1$, so the right side tends to $0$.
+
+For the uniform law on the unit ball $\Sigma$ is $1/5$ times the identity, and $E|g|=2\sqrt{2/\pi}$, which gives $\kappa=8/(\pi\sqrt5)$.
+\end{proof}
+
+So for charges with random signs, the probability of having an equilibrium at distance more than $t$ times the radius of the cloud is about $1.14/t$, whatever the law of the magnitudes, for $t$ large and small compared to $\sqrt N$. Some restriction on $t$ is needed. With unit magnitudes and $N$ odd we have $|q|\ge1$, $|p|\le N$ and $K\le AN$, and the inequality $|q|R\le2|p|+K/R$ at an equilibrium gives $T_N\le AN$. We do not know the exact range. Integrating the tail over $1\ll t\ll\sqrt N$ shows that the mean of $T_N$ tends to infinity, at least like $(\kappa/2)\log N$. Nothing of this kind exists for gravity.
+
+The script \texttt{far.py} samples $R_*$ for sites uniform in the unit ball and magnitudes uniform in $[1/2,2]$. For $N=10$ it finds $tP(R_*>t)$ between $1.11$ and $1.12$ at $t=20,40,80$, and for $N=100$ it finds $1.13$, to be compared with $\kappa=1.139$. It also takes $40$ configurations with $R_*>8$, for $N=6$ and for $N=20$, and searches their equilibria. In all of them exactly one equilibrium is found at distance more than $4$, of index $sgn(q)$. The script \texttt{fixed.py} illustrates Theorem \ref{signs}. For one cloud of $24$ charges it goes through the $2^{23}$ sign classes, and finds $t\,P(2|p|>t|q|)$ between $1.04$ and $1.08$ for $4\le t\le64$, the constant of the theorem being $1.04$ for this cloud.
+
+There is a link with the complex zeros. In \cite{GL} the zeros at infinity over the vertex of the quadric correspond to the sign classes with $\sum_i\varepsilon_im_i=0$, and for generic sites each of them is simple. When the signed sum is small but not zero, and the dipole moment is not small, this zero is finite and far, and it has real position. It is the far equilibrium.
+
+\section{Slowly moving charges}
+
+So far the charges were at rest. Let them now move, on given smooth paths $a_i(t)$, with velocities $v_i(t)$. We do not ask which forces produce these motions. By the Maxwell equations the electric and magnetic fields $E,B$ are determined by the paths, when no free field is added, through the retarded potentials of Li\'enard and Wiechert, see \cite{Jac,LL}. A test charge at rest at a point feels the electric field only, so we keep calling equilibrium at the time $t$ a zero of $E(\cdot,t)$.
+
+Let $c$ be the speed of light. We assume that the speeds of the charges, at all past times, are at most $V$, and we take $c>V$. The fields then have an expansion in powers of $1/c$, in which the retardation cancels at first order. We use Gaussian units, and write $R_i=x-a_i(t)$ for the vector from the present position of the charge $i$.
+
+\begin{prop}\label{slow}
+Away from the charges, the fields $E$ and $B$ are smooth functions of $x$, $t$ and $\lambda=1/c$, up to $\lambda=0$. On every compact set of points and times avoiding the charges, as $c\to\infty$ with the paths fixed,
+\[
+ E=\sum_iq_i\frac{R_i}{|R_i|^3}+O(c^{-2}),\qquad
+ B=\frac1c\sum_iv_i\times q_i\frac{R_i}{|R_i|^3}+O(c^{-3}),
+\]
+and the same holds for the derivatives in space and time.
+\end{prop}
+
+\begin{proof}
+It is enough to consider one charge $q$, on a path $a$. Write $R=x-a(t)$, $r=|R|$ and $v=v(t)$. The field at $(x,t)$ comes from the position of the charge at the time $t-u$, where the delay $u\ge0$ solves $u=\lambda|x-a(t-u)|$. The right side has derivative at most $\lambda V<1$ in $u$, so the solution is unique. By the implicit function theorem it is a smooth function of $(x,t,\lambda)$, up to $\lambda=0$, as long as $x\ne a(t-u)$, and $u=\lambda r+O(\lambda^2)$. With $d=|x-a(t-u)|$, the potentials are
+\[
+ \phi=\frac{q}{d-\lambda(x-a(t-u))\cdot v(t-u)},\qquad A=\lambda\,v(t-u)\,\phi,
+\]
+and the fields are $E=-\nabla\phi-\lambda\,\partial_tA$ and $B=\nabla\times A$. Now $x-a(t-u)=R+uv+O(u^2)$ gives $d=r+\lambda R\cdot v+O(\lambda^2)$, so the denominator of $\phi$ is $r+O(\lambda^2)$. Therefore
+\[
+ \phi=\frac qr+O(\lambda^2),\qquad A=\lambda\frac{qv}r-\lambda^2q\dot v+O(\lambda^3),
+\]
+where the errors are smooth functions times the powers of $\lambda$ indicated, so that they can be differentiated. The term of order $2$ of $A$ does not depend on $x$. Hence $E=qR/r^3+O(\lambda^2)$ and $B=\lambda qv\times R/r^3+O(\lambda^3)$.
+\end{proof}
+
+Thus at first order the electric field is the Coulomb field of the present positions. The accelerations enter at order $c^{-2}$ only. Fix now a time $t_0$, and write $E_i=q_iR_i/|R_i|^3$ for the Coulomb field of the charge $i$ at that time, and $J_i$ for its derivative in space,
+\[
+ J_i=\frac{q_i}{|R_i|^3}\left(1-3\,\frac{R_iR_i^t}{|R_i|^2}\right),
+\]
+a symmetric matrix of trace $0$, with eigenvalues $-2,1,1$ times $q_i/|R_i|^3$.
+
+\begin{thm}\label{moving}
+Let $x_0$ be a nondegenerate equilibrium of the charges $q_i$ at rest at the points $a_i(t_0)$, and let $J=\sum_iJ_i$ at this point. For $c$ large enough, and for $t$ close to $t_0$, the field $E(\cdot,t)$ of the moving charges has a unique zero $x(t)$ close to $x_0$. It satisfies
+\[
+ x(t_0)=x_0+O(c^{-2}),\qquad \dot x(t_0)=\sum_iW_iv_i+O(c^{-2}),\qquad W_i=J^{-1}J_i,
+\]
+and the magnetic field at this zero is
+\[
+ B=\frac1c\sum_iv_i\times E_i+O(c^{-3}).
+\]
+Here the matrices $W_i$ have sum $1$ and the vectors $E_i$ have sum $0$.
+\end{thm}
+
+\begin{proof}
+By Proposition \ref{slow} we can write $E=E^0+\lambda^2G$, where $E^0$ is the Coulomb field of the present positions and where $G$ is a smooth function of $(x,t,\lambda)$ near $(x_0,t_0,0)$. The derivative of $E^0$ in $x$ at $(x_0,t_0)$ is $J$, which is invertible. The implicit function theorem, with $t$ and $\lambda$ as parameters, gives the unique zero, as a smooth function $x(t,\lambda)$. Its derivative in $\lambda$ vanishes at $\lambda=0$, so that $x(t,\lambda)=x(t,0)+O(\lambda^2)$, with the derivative in $t$. Here $x(t,0)$ is the equilibrium of the charges at rest at the points $a_i(t)$, and
+\[
+ \partial_tx(t,0)=-J^{-1}\partial_tE^0=J^{-1}\sum_iJ_iv_i,
+\]
+since $E^0$ depends on time through the $R_i$ only. The magnetic field at $x(t_0)$ is that of Proposition \ref{slow} at $x_0$, up to $O(c^{-3})$.
+\end{proof}
+
+So for slowly moving charges each nondegenerate equilibrium of the charges at rest, taken at their present positions, persists, up to a displacement of second order. By compactness the same holds for all the equilibria in a bounded region at the same time. If the Coulomb field of the present positions has only nondegenerate zeros in a bounded open set whose closure avoids the charges, and none on its boundary, then for $c$ large the field of the moving charges has the same number of zeros there.
+
+The velocity formula is a combination with matrix weights, which need not be positive in any sense. It is the general formula $-(D_xE)^{-1}\partial_tE$ for the motion of a zero of a field depending on time, used in \cite{MPH} for the null points of magnetic fields. If all the charges have the same velocity, the equilibrium has this velocity too. The weights are large when $J$ is nearly singular. When $2$ equilibria meet at a fold, their speeds grow like the inverse square root of the remaining time, and this persists for the field of the moving charges when $c$ is large, a fold being stable under small perturbations. So an equilibrium can move faster than light. Nothing material moves with it.
+
+As for the magnetic field, it does not vanish at an equilibrium in general. Since $\sum_iE_i=0$ it is unchanged when the same velocity is added to all the charges, so it depends on the differences of the velocities only. An equilibrium of moving charges is thus a point where the field is purely magnetic, and of first order.
+
+Here are the $2$ basic examples. In the situation of Theorem \ref{dominant}, near the equilibrium $x_i$ of a small charge the matrix $J$ is dominated by $J_i$, so $W_i$ is close to $1$ and the equilibrium follows its charge. Moreover $E_i$ is close to $-E_N$ there, and the magnetic field is close to
+\[
+ B=\frac1c\,(v_N-v_i)\times E_N.
+\]
+This is the magnetic field of the large charge seen from the small one.
+
+For the far equilibrium of Proposition \ref{far} the position is $-2p/q$ up to a bounded error. Differentiating in time the equation used in the proof of that proposition, one finds that the velocity is $-2j/q$, where $j=\sum_iq_iv_i$ is the current, up to an error which is of the order of the velocities of the charges when $|p|$ is of the order of $\sum_i|q_i|$. The error cannot be dropped. When all the charges have the velocity $w$ we have $j=qw$, and the equilibrium moves with the velocity $w$, not $-2w$. But when the charges nearly balance and the current is not small, the far equilibrium is fast. Take charges $1$ and $-r^2$ with $0<r<1$, moving apart on a line with speeds $v$. On this line their exact fields, recalled in the next section, are their Coulomb fields times $1-v^2/c^2$. So the zero beyond the smaller charge is that of the charges at rest. It is at distances in the ratio $r$ from the $2$ charges, and it moves with the speed
+\[
+ v\,\frac{1+r}{1-r},
+\]
+which is more than $c$ when $r$ is close to $1$. For $v=c/100$ and $r=0.99$ it is $1.99\,c$. Charges in uniform motion do not radiate, so this has nothing to do with radiation.
+
+The script \texttt{slow.py} tests the theorem on $4$ charges in uniform motion, where the exact fields are available. For velocities $\beta u_i$ with $\beta=0.2,0.1,0.05,0.025$, the displacement of the equilibrium is $0.57\,\beta^2$ in the limit, and the errors on the velocity and on the magnetic field are of order $\beta^3$, with stable coefficients.
+
+All this is local. The number of equilibria of the moving charges, in the whole space, is not that of the charges at rest, however slow the motion.
+
+\begin{prop}\label{global}
+The following happen, with $e_1,e_2,e_3$ the standard basis of $\mathbb R^3$.
+\begin{enumerate}
+\item A charge $1$ passing at the origin with the constant velocity $ve_1$, and a charge $-1$ at rest at the point $le_1$, have an equilibrium on the line of $e_1$, on the side of the moving charge, at distance $kl/(1-k)$ from it, where $k=(1-v^2/c^2)^{1/2}$. This distance is about $2lc^2/v^2$. At rest these charges have no equilibrium.
+\item Let a charge $1$ be at rest at the origin, and let $2$ charges $\epsilon>0$ be at the points $\pm A(s)e_1$ at the time $s\le0$, with $A(s)=3-s+2\sin s$. For every $c>3$, at the time $0$ they have infinitely many equilibria on the axis of $e_3$, and so infinitely many circles of equilibria. For $\epsilon$ small, the charges at rest at any of these positions have $2$ equilibria.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(1) On its line of motion the field of the moving charge is its Coulomb field times $k^2$. So on this line the charges act as charges $k^2$ and $-1$ at rest, which have an equilibrium beyond the smaller one, at distances in the ratio $k$. The magnetic field vanishes on this line. The charges $1$ and $-1$ at rest have no equilibrium, their fields being nowhere opposite with the same norm.
+
+(2) The speeds are at most $3$. Consider the point $Re_3$ at the time $0$, and let $s<0$ be the time when the field seen there left the moving charges. It is the same for both, with $R^2=c^2s^2-A(s)^2$, and by symmetry the field at $Re_3$ is along $e_3$. Take $s=-2\pi n\pm\pi/3$ with $n$ a positive integer, so that the moving charges had velocity $0$ and accelerations $\pm A''(s)e_1$ with $A''(s)=\mp\sqrt3$. The field of a charge with velocity $0$ and acceleration $\dot v$, at distance $d$ in the direction of the unit vector $\omega$, is the Coulomb field plus the radiation field $q\,\omega\times(\omega\times\dot v)/(c^2d)$, see \cite{Jac}. Here $d=c|s|$, and adding the $3$ fields we find the component
+\[
+ \frac1{R^2}+\frac{2\epsilon R}{(c|s|)^3}\left(1-\frac{A(s)A''(s)}{c^2}\right).
+\]
+For $n$ large $A(s)$ is close to $|s|$ and $R$ is close to $(c^2-1)^{1/2}|s|$. So the term containing $A''$ is of order $1/|s|$, it dominates the others, which are of order $1/s^2$, and its sign alternates. The field on the axis therefore changes sign between consecutive such points. The system is invariant by the rotations about the axis of $e_1$, which gives the circles. The last assertion is Theorem \ref{dominant}.
+\end{proof}
+
+In (1) the charges at rest are balanced, and the motion unbalances them by the factor $1-v^2/c^2$. The equilibrium is the far equilibrium of the previous section, coming from infinity. In (2) the equilibria are in the radiation zone, where the field decays like the inverse of the distance and remembers the accelerations. The script \texttt{examples.py} checks both, the second one by computing the retarded fields numerically. With $c=4$ and $\epsilon=0.05$ the signs alternate for $n=19,\ldots,24$, and the field changes sign $12$ times over these $6$ periods.
+
+\section{Charges in uniform motion}
+
+For charges moving with constant velocities the fields are known exactly, see \cite{Jac,LL}, and the count of the complex zeros can be redone. Let the charge $q_i$ be at the point $a_i$ at the time considered, with velocity $c\beta_i$, where $|\beta_i|<1$. Its electric field at that time is
+\[
+ E_i(x)=\mu_i\frac{x-a_i}{Q_i(x-a_i)^{3/2}},\qquad
+ \mu_i=q_i(1-|\beta_i|^2),\qquad Q_i(z)=(1-|\beta_i|^2)\,z\cdot z+(\beta_i\cdot z)^2,
+\]
+and its magnetic field is $\beta_i\times E_i$. So each charge measures the distances with its own quadratic form, which is positive definite, and reduces to the square of the distance on its line of motion. When the velocities are equal the forms are equal, and a linear change of coordinates gives back the static problem, as it must be by Lorentz invariance. When they are different the problem is new.
+
+We define the complex zeros as in Section 1, with the forms $Q_i$. They are the solutions of
+\[
+ x\in\mathbb C^3,\qquad r_i^2=Q_i(x-a_i)\ne0,\qquad\sum_{i=1}^N\mu_i\frac{x-a_i}{r_i^3}=0,
+\]
+taken modulo the simultaneous replacement of the $r_i$ by $-r_i$. As in Proposition \ref{dictionary}, those with real position are the equilibria of the charges $\varepsilon_iq_i$ moving with the given velocities, for all the sign classes. Below, generic means outside a proper algebraic subset of the space of the sites and velocities. Distinct velocities are not enough, since opposite velocities give the same form.
+
+\begin{thm}\label{count}
+For generic real sites and velocities, the complex zeros of the field of $N$ charges in uniform motion are simple, and their number is
+\[
+ D'_N=2^{N-1}\left(\sum_{k=0}^{\min(3,N-1)}3^k\binom{N-1}{k}-N\right)=2^{N-2}(N-1)\big(9(N-2)^2+4\big),
+\]
+whatever the charges are.
+\end{thm}
+
+\begin{proof}
+We use a projective model, as in \cite{GL}. Consider the points $([h:X],[y])$ of $\mathbb P^3\times\mathbb P^{N-1}$, with $h\in\mathbb C$, $X\in\mathbb C^3$ and $y\in\mathbb C^N$, and put $L_i=Q_i(X-ha_i)$. We look at the solutions of
+\[
+ y_1^2L_1=\ldots=y_N^2L_N,\qquad(s,B)\in\mathbb C\,(h,X),\qquad\text{where }(s,B)=\sum_i\mu_iy_i^3(1,a_i).
+\]
+Whether the common value in the first condition vanishes does not depend on the representatives. We call it $\gamma$, and we write $e_i$ for the points of $\mathbb P^{N-1}$ given by the standard basis.
+
+\emph{The zeros.} Let $h=1$ and $\gamma\ne0$, and write $x=X$. Then the $y_i$ are not $0$, the numbers $r_i=\gamma^{1/2}/y_i$ satisfy $r_i^2=Q_i(x-a_i)\ne0$, and they are defined up to a common sign. Moreover $\sum_i\mu_i(x-a_i)/r_i^3=\gamma^{-3/2}(sx-B)$, which vanishes exactly under the second condition. So the solutions with $h\ne0$ and $\gamma\ne0$ are the complex zeros.
+
+\emph{The other solutions with $h\ne0$.} Let $h=1$ and $\gamma=0$, and let $I$ be the set of indices with $y_i\ne0$, so that $Q_i(x-a_i)=0$ for $i\in I$. If $I=\{i\}$ then $(s,B)$ is proportional to $(1,a_i)$, so $x=a_i$ and $y=e_i$. These $N$ points are solutions. Let now $I$ have at least $2$ elements. Then $x$ is not a site $a_i$ with $i\in I$, because $Q_j(a_i-a_j)>0$ for the other elements $j$ of $I$. For $z\ne0$ the polynomial $(1-\beta\cdot\beta)z\cdot z+(\beta\cdot z)^2$ in $\beta$ is not identically $0$, so each equation $Q_i(x-a_i)=0$ is one condition on the velocity $\beta_i$. For generic velocities there is therefore no point $x$ satisfying $4$ of them. If $I$ has $2$ or $3$ elements, the vectors $(1,a_i)$ with $i\in I$ are independent, so $(s,B)\ne0$ and $x=B/s$ is in the complex affine span of the sites $a_i$ with $i\in I$. This span has dimension $1$ or $2$, which is less than the number of conditions, and again there is no such point for generic velocities.
+
+\emph{The solutions with $h=0$.} Here $L_i=Q_i(X)$, and the second condition says that $s=0$ and $B\in\mathbb CX$. For generic velocities no $3$ of the conics $Q_i(X)=0$ of $\mathbb P^2$ meet, by the same count. If $\gamma=0$ this leaves $1$ or $2$ indices with $y_i\ne0$. With $1$ index $s\ne0$, and with $2$ indices $B$ is proportional to $a_i-a_j$, so that $X$ is a real direction and $Q_i(X)>0$. So $\gamma\ne0$, and $y_i^2=\gamma/Q_i(X)$. The solutions of the first condition then form a finite unramified cover of the complement of the conics in $\mathbb P^2$. The function $s$ does not vanish identically on any component of this cover. Indeed each component covers the whole complement, and when $X$ tends to a general point of the conic $Q_1(X)=0$ the point $y$ tends to $e_1$, where $s\ne0$. So the solutions of the first condition with $s=0$ form a set of dimension at most $1$, which does not depend on the sites. For each of its points, $B\in\mathbb CX$ amounts to $2$ independent linear conditions on the sites, the $y_i$ being nonzero. Hence there is no solution with $h=0$ for generic sites.
+
+\emph{The multiplicities.} Near the point $(a_i,e_i)$ we use the coordinates $x=a_i+\xi$ and $y_j$ with $j\ne i$, with $y_i=1$. There $s\ne0$, and the second condition is $sx=B$, that is
+\[
+ \mu_i\xi=\sum_{j\ne i}\mu_jy_j^3(a_j-a_i-\xi).
+\]
+It gives $\xi$ as a smooth function of the $y_j$, of order $3$. The first condition becomes $y_j^2L_j=L_i$ for $j\ne i$, where $L_i=Q_i(\xi)$ is of order $6$ and $L_j$ is close to $Q_j(a_i-a_j)\ne0$. These are $N-1$ equations in the $N-1$ variables $y_j$, with leading terms $Q_j(a_i-a_j)y_j^2$. So the point is an isolated solution of multiplicity $2^{N-1}$.
+
+At a complex zero, the derivative of the left side of the equation with respect to the site $a_i$, the distances following, is a nonzero multiple of $1-3z(M_iz)^t/Q_i(z)$, where $z=x-a_i$ and $M_i$ is the matrix of $Q_i$. This matrix has the eigenvalues $-2,1,1$, so it is invertible. Hence the zeros of all the configurations of sites form a manifold of the dimension of the space of sites, and by Sard's theorem, for generic sites they are simple. They are then isolated, and finite in number.
+
+\emph{The count.} So for generic data the solutions are finitely many, namely the complex zeros, which are simple, and $N$ points of multiplicity $2^{N-1}$. The first condition consists of $N-1$ equations of bidegree $(2,2)$. The second one is the vanishing of a section of $\mathcal Q\otimes\mathcal O(0,3)$, where $\mathcal Q$ is the quotient of the trivial bundle of rank $4$ on $\mathbb P^3$ by the tautological line bundle. Let $H$ and $Y$ be the hyperplane classes of the $2$ factors. Since $\mathcal Q$ has Chern class $1+H+H^2+H^3$, the top Chern class of $\mathcal Q\otimes\mathcal O(0,3)$ is $\sum_kH^{3-k}(3Y)^k$, and the number of solutions with multiplicities is the coefficient of $H^3Y^{N-1}$ in
+\[
+ (2H+2Y)^{N-1}\sum_{k=0}^3H^{3-k}(3Y)^k,
+\]
+which is $2^{N-1}\sum_k3^k\binom{N-1}{k}$. Subtracting $N2^{N-1}$ gives $D'_N$, and the second expression follows by summing.
+\end{proof}
+
+The formula resembles that of $D_{N,3}$, where the term of index $k$ has the weight $2^{N-k}$ instead of $2^{N-1}$. The difference comes from infinity. At rest all the forms are equal, the solutions at infinity form a quadric, and the count of \cite{GL} removes its contribution. For generic forms there is nothing at infinity. Here are the first values.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$N$&$2$&$3$&$4$&$5$&$6$\\
+\hline
+charges at rest, $D_{N,3}$&$4$&$34$&$210$&$992$&$3920$\\
+\hline
+generic uniform motion, $D'_N$&$4$&$52$&$480$&$2720$&$11840$\\
+\hline
+difference&$0$&$18$&$270$&$1728$&$7920$\\
+\hline
+\end{tabular}
+\end{center}
+
+The script \texttt{moving.py} computes the zeros for generic complex sites by monodromy, as in Section 3. It finds $52$, $480$ and $2720$ zeros for $N=3,4,5$ when all the velocities are different, and $34$ and $210$ zeros for $N=3,4$ when the charges are at rest or have a common velocity. For $N=2$ all the zeros are on the line of the charges, and there are $4$ of them in both cases.
+
+Where are the additional zeros when the motion is slow? The answer is as follows.
+
+\begin{thm}\label{escape}
+Let the sites be real and generic, let the charges be such that $\sum_i\varepsilon_iq_i\ne0$ for all the signs, and let the velocities be $\beta_i=\lambda u_i$, with generic real vectors $u_i$. As $\lambda\to0$:
+\begin{enumerate}
+\item $D_{N,3}$ of the complex zeros converge to the complex zeros of the charges at rest.
+\item The $D'_N-D_{N,3}$ others go to infinity, with $\lambda^2|x|$ bounded from above and from below, in directions which approach the cone $x\cdot x=0$. For $\lambda$ small their positions are not real.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The conditions of the previous proof depend polynomially on $\lambda$, and for $\lambda\ne0$ small the data are generic. At $\lambda=0$ all the forms are $Q(z)=z\cdot z$. The solutions with $h\ne0$ are then the $D_{N,3}$ complex zeros of the charges at rest, which are simple by \cite{GL}, the $N$ points $(a_i,e_i)$, of multiplicity $2^{N-1}$ by the same computation, and no others. Indeed let $\gamma=0$ with at least $2$ indices in $I$. If $I$ contains $4$ indices, then $x$ is at the same complex squared distance $0$ from $4$ sites, so it is the center of their sphere, which is real and at positive distance. Otherwise $x$ is in the span of the sites of $I$ as before, and the same argument applies in this span. By conservation of the number of solutions, for $\lambda$ small there is exactly one zero near each zero of the charges at rest, and the $D'_N-D_{N,3}$ other zeros leave every bounded set.
+
+For these we take representatives with $X$ and $y$ of Hermitian norm $1$, so that $h\to0$, and we put $\delta=X\cdot X$. In the limit $s=0$ and $B\in\mathbb CX$. At $\lambda=0$ a solution with $h=0$ and $X\cdot X\ne0$ would have all the $y_i^2$ equal, hence $s=\pm y_1^3\sum_i\varepsilon_iq_i\ne0$. So $\delta\to0$, which is the assertion on the directions, and a real vector has $\delta=1$. It remains to compare $h$ with $\lambda^2$. We have
+\[
+ L_i=\delta-2h\,a_i\cdot X+\lambda^2(u_i\cdot X)^2+O\big(|h|^2+\lambda^2|\delta|+\lambda^2|h|\big).
+\]
+Passing to a subsequence, the $3$ numbers $\delta,h,\lambda^2$ divided by the largest of their absolute values converge to $\delta_0,h_0,l_0$, not all $0$, and the $L_i$ divided in the same way converge to $F_i=\delta_0-2h_0a_i\cdot X+l_0(u_i\cdot X)^2$, where now $X\cdot X=0$. The limit solves the conditions with $F_i$ in place of $L_i$. We must show that $h_0\ne0$ and $l_0\ne0$. If $h_0=l_0=0$ the $F_i$ are equal and nonzero, which was excluded above.
+
+Let $l_0=0$ and $h_0\ne0$, so that $F_i$ is a multiple of $\tau-2a_i\cdot X$ for a number $\tau$. If $\gamma=0$ with $3$ indices in $I$, then $X$ is orthogonal to $2$ independent real vectors $a_i-a_j$, so it is proportional to a real vector, and $X\cdot X\ne0$. With $1$ index $s\ne0$, and with $2$ indices $X$ is real, as in the previous proof. So $\gamma\ne0$, and we can assume $y_i^{-2}=\tau-2a_i\cdot X$. Since $X\cdot X=0$, the condition $B\in\mathbb CX$ gives $B\cdot X=0$, that is $\sum_iq_iy_i^3(\tau-y_i^{-2})=0$, and with $s=0$ we get $\sum_iq_iy_i=0$. The $y$ with $\sum_iq_iy_i=\sum_iq_iy_i^3=0$ form a set of dimension $N-2$, the cubic being irreducible for $N\ge3$. For given $X,\tau,y$ the sites must satisfy the $N$ equations $2a_i\cdot X=\tau-y_i^{-2}$ and one more independent equation for $B\in\mathbb CX$. So the sites admitting such a limit form a set of dimension at most $2+(N-2)+3N-(N+1)=3N-1$, and generic sites are not in it.
+
+Let finally $h_0=0$ and $l_0\ne0$, so that $F_i$ is a multiple of $\tau+(u_i\cdot X)^2$. If $\gamma=0$ with $3$ indices in $I$, then $X$ is orthogonal to $2$ independent real vectors of the form $u_i\pm u_j$, and we conclude as before. So $\gamma\ne0$. The pairs $(X,\tau)$ form a surface, and as in the previous proof the solutions with $s=0$ form a set of dimension at most $1$, which does not depend on the sites, while $B\in\mathbb CX$ amounts to $2$ conditions on the sites. So this case does not occur for generic sites either. Therefore $h_0\ne0$ and $l_0\ne0$, which means that $|h|/\lambda^2$ is bounded from above and from below, and $|x|=1/|h|$.
+\end{proof}
+
+So the additional zeros are at distances of order $c^2/v^2$ times the size of the system, where $v$ is the scale of the velocities, and they are not equilibria. This is the scale of the equilibrium of Proposition \ref{global}, which exists because the charges there are balanced. With the script \texttt{escape.py} we followed the $52$ zeros of $3$ charges at real sites, for $\lambda$ decreasing from $0.6$ to $0.025$. There are $34$ zeros which stay within distance $17$ and tend to the zeros of the charges at rest, and for the $18$ others the numbers $\lambda^2|x|$ converge, to limits between $4.1$ and $90.1$, while $X\cdot X$ tends to $0$ for the unit vector $X$ of the direction.
+
+Altogether, for slow uniform motions of charges with no vanishing signed sum, at generic sites, the equilibria of all the sign classes are those of the charges at rest, slightly displaced. Indeed the zero near a zero with real position has real position, being its own conjugate. So the bound of Theorem \ref{sum} applies to them. We do not know how many of the $D'_N$ zeros can be real for fast motions.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{ABK} P. Arathoon, G. Ball and M.D. Kvalheim, The Maxwell conjecture is false, arXiv:2607.27197 (2026).
+\bibitem{CFL} Codex 6.3, Fable 5.2 and Lynx 2.2, Complex zeros of planar gravity and their large $N$ limit, zenodo:25497256 (2026).
+\bibitem{EFO} H. Edelsbrunner, C.D. Fillmore and G. Oliveira, Counting equilibria of the electrostatic potential, \emph{Proc. Lond. Math. Soc.} \textbf{132} (2026), e70163.
+\bibitem{EPS} A. Enciso and D. Peralta-Salas, The finiteness conjecture for equilibria of electric fields generated by point charges of one sign, arXiv:2609.03965 (2026).
+\bibitem{F0} Foundation0, Maxwell's point charges: counting the points of balance, fdn0.org (2026).
+\bibitem{GNS} A. Gabrielov, D. Novikov and B. Shapiro, Mystery of point charges, \emph{Proc. London Math. Soc.} \textbf{95} (2007), 443--472.
+\bibitem{GL} GPT 6.3 and Lynx 2.2, Complex gravitational equilibria in arbitrary dimension, zenodo:25502395 (2026).
+\bibitem{Jac} J.D. Jackson, Classical electrodynamics, 3rd ed., Wiley (1998).
+\bibitem{Kia} T.H. Kiang, On the critical points of non-degenerate Newtonian potentials, \emph{Amer. J. Math.} \textbf{54} (1932), 92--109.
+\bibitem{Kil} K. Killian, A remark on Maxwell's conjecture for planar charges, \emph{Complex Var. Elliptic Equ.} \textbf{54} (2009), 1073--1078.
+\bibitem{LL} L.D. Landau and E.M. Lifshitz, The classical theory of fields, 4th ed., Pergamon (1975).
+\bibitem{MC} M. Morse and S.S. Cairns, Critical point theory in global analysis and differential topology, Academic Press (1969).
+\bibitem{MPH} N.A. Murphy, C.E. Parnell and A.L. Haynes, The appearance, motion, and disappearance of three-dimensional magnetic null points, \emph{Phys. Plasmas} \textbf{22} (2015), 102117.
+\bibitem{Rai} M. Rai\v c, A multivariate Berry-Esseen theorem with explicit constants, \emph{Bernoulli} \textbf{25} (2019), 2824--2853.
+\bibitem{Sh} B. Shapiro, Problems around polynomials: the good, the bad and the ugly, \emph{Arnold Math. J.} \textbf{1} (2015), 91--99.
+\bibitem{Zol} V. Zolotov, Upper bounds for the number of isolated critical points via Thom-Milnor theorem, arXiv:2307.00312 (2023).
+\end{thebibliography}
+\end{document}

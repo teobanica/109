@@ -1,0 +1,120 @@
+== python3 signs.py
+N = 4, magnitudes about 1e-06 and 1: 24 zeros with real position, numbers per sign class [3], largest distance to the predicted points 2.7e-06, eps = 1e-06
+N = 5, magnitudes about 1e-06 and 1: 64 zeros with real position, numbers per sign class [4], largest distance to the predicted points 3.1e-06, eps = 1e-06
+N = 3, D = 34, bound on the mean over the 4 sign classes 8.50
+   34 finite zeros, 0 escaped, 0 failed, 8 with real position, mean 2.00; index sums agree: True; real search agrees on 4 classes of 4
+      +++:2 ++-:2 +-+:2 +--:2
+   34 finite zeros, 0 escaped, 0 failed, 8 with real position, mean 2.00; index sums agree: True; real search agrees on 4 classes of 4
+      +++:2 ++-:2 +-+:2 +--:2
+   34 finite zeros, 0 escaped, 0 failed, 8 with real position, mean 2.00; index sums agree: True; real search agrees on 4 classes of 4
+      +++:2 ++-:2 +-+:2 +--:2
+   34 finite zeros, 0 escaped, 0 failed, 8 with real position, mean 2.00; index sums agree: True; real search agrees on 4 classes of 4
+      +++:2 ++-:2 +-+:2 +--:2
+N = 4, D = 210, bound on the mean over the 8 sign classes 26.25
+   210 finite zeros, 0 escaped, 0 failed, 24 with real position, mean 3.00; index sums agree: True; real search agrees on 8 classes of 8
+      ++++:3 +++-:3 ++-+:3 ++--:3 +-++:3 +-+-:3 +--+:3 +---:3
+   210 finite zeros, 0 escaped, 0 failed, 26 with real position, mean 3.25; index sums agree: True; real search agrees on 8 classes of 8
+      ++++:3 +++-:3 ++-+:3 ++--:3 +-++:5 +-+-:3 +--+:3 +---:3
+   210 finite zeros, 0 escaped, 0 failed, 26 with real position, mean 3.25; index sums agree: True; real search agrees on 8 classes of 8
+      ++++:3 +++-:3 ++-+:3 ++--:3 +-++:3 +-+-:3 +--+:5 +---:3
+   210 finite zeros, 0 escaped, 0 failed, 24 with real position, mean 3.00; index sums agree: True; real search agrees on 8 classes of 8
+      ++++:3 +++-:3 ++-+:3 ++--:3 +-++:3 +-+-:3 +--+:3 +---:3
+   210 finite zeros, 0 escaped, 0 failed, 24 with real position, mean 3.00; index sums agree: True; real search agrees on 8 classes of 8
+      ++++:3 +++-:3 ++-+:3 ++--:3 +-++:3 +-+-:3 +--+:3 +---:3
+   210 finite zeros, 0 escaped, 0 failed, 24 with real position, mean 3.00; index sums agree: True; real search agrees on 8 classes of 8
+      ++++:3 +++-:3 ++-+:3 ++--:3 +-++:3 +-+-:3 +--+:3 +---:3
+N = 5, D = 992, bound on the mean over the 16 sign classes 62.00
+   992 finite zeros, 0 escaped, 0 failed, 64 with real position, mean 4.00; index sums agree: True; real search agrees on 16 classes of 16
+      +++++:4 ++++-:4 +++-+:4 +++--:4 ++-++:4 ++-+-:4 ++--+:4 ++---:4 +-+++:4 +-++-:4 +-+-+:4 +-+--:4 +--++:4 +--+-:4 +---+:4 +----:4
+   992 finite zeros, 0 escaped, 0 failed, 66 with real position, mean 4.12; index sums agree: True; real search agrees on 16 classes of 16
+      +++++:4 ++++-:4 +++-+:4 +++--:6 ++-++:4 ++-+-:4 ++--+:4 ++---:4 +-+++:4 +-++-:4 +-+-+:4 +-+--:4 +--++:4 +--+-:4 +---+:4 +----:4
+   992 finite zeros, 0 escaped, 0 failed, 66 with real position, mean 4.12; index sums agree: True; real search agrees on 16 classes of 16
+      +++++:4 ++++-:4 +++-+:4 +++--:4 ++-++:4 ++-+-:6 ++--+:4 ++---:4 +-+++:4 +-++-:4 +-+-+:4 +-+--:4 +--++:4 +--+-:4 +---+:4 +----:4
+112 sign classes, 108 minimal, 9 configurations of 13 minimal for all classes, 376 equilibria
+the real search finds the same equilibria in 112 classes, largest relative distance 1.2e-13
+
+== python3 stats.py signs
+N =  4, signs: 400 configurations, index test passed 1.000, mean number 3.025 +- 0.011, over N - 1: 1.008, P(exactly N - 1) = 0.988, min 3, max 5, mean outside the ball 0.945
+N =  8, signs: 240 configurations, index test passed 1.000, mean number 7.333 +- 0.051, over N - 1: 1.048, P(exactly N - 1) = 0.842, min 7, max 11, mean outside the ball 1.692
+N = 16, signs: 160 configurations, index test passed 1.000, mean number 16.275 +- 0.129, over N - 1: 1.085, P(exactly N - 1) = 0.531, min 15, max 23, mean outside the ball 2.663
+N = 32, signs: 80 configurations, index test passed 1.000, mean number 35.275 +- 0.310, over N - 1: 1.138, P(exactly N - 1) = 0.100, min 31, max 43, mean outside the ball 4.225
+
+== python3 stats.py plus
+N =  4, plus : 400 configurations, index test passed 1.000, mean number 3.030 +- 0.012, over N - 1: 1.010, P(exactly N - 1) = 0.985, min 3, max 5, mean outside the ball 0.000
+N =  8, plus : 240 configurations, index test passed 1.000, mean number 7.100 +- 0.028, over N - 1: 1.014, P(exactly N - 1) = 0.950, min 7, max 9, mean outside the ball 0.000
+N = 16, plus : 160 configurations, index test passed 1.000, mean number 15.425 +- 0.072, over N - 1: 1.028, P(exactly N - 1) = 0.806, min 15, max 19, mean outside the ball 0.000
+N = 32, plus : 80 configurations, index test passed 1.000, mean number 31.700 +- 0.133, over N - 1: 1.023, P(exactly N - 1) = 0.713, min 31, max 35, mean outside the ball 0.000
+
+== python3 far.py
+predicted limit of t P(R > t): 8 / (pi sqrt 5) = 1.1388
+N = 10, 2000000 samples: t = 5: 1.087 +- 0.002, t = 10: 1.105 +- 0.002, t = 20: 1.113 +- 0.003, t = 40: 1.117 +- 0.005, t = 80: 1.111 +- 0.007
+N = 100, 2000000 samples: t = 5: 1.112 +- 0.002, t = 10: 1.127 +- 0.002, t = 20: 1.134 +- 0.003, t = 40: 1.133 +- 0.005, t = 80: 1.132 +- 0.007
+N = 6: 40 configurations with R > 8, numbers of equilibria at distance more than 4: [1], largest distance to the predicted point 5.38, largest relative distance 0.245, index sgn(q) in all cases
+N = 20: 40 configurations with R > 8, numbers of equilibria at distance more than 4: [1], largest distance to the predicted point 3.89, largest relative distance 0.319, index sgn(q) in all cases
+
+== python3 slow.py
+Coulomb equilibrium at [ 0.1258 -0.5094  0.2879] residual 1.1e-16 determinant of the Jacobian -6.586
+sum of the matrices W_i is the identity: True
+ beta   shift/beta^2   shift vs formula   velocity error/beta^3   magnetic error/beta^3
+ 0.200      0.67752       2.03e-01               1.7442               3.0516
+ 0.100      0.58999       4.42e-02               1.4445               2.7062
+ 0.050      0.57158       1.07e-02               1.3877               2.6325
+ 0.025      0.56716       2.65e-03               1.3743               2.6147
+
+== python3 moving.py
+N = 3: at rest 34, common velocity 34, all velocities different 52; degrees 34 and 52
+N = 4: at rest 210, common velocity 210, all velocities different 480; degrees 210 and 480
+
+== python3 moving.py 5
+N = 5: all velocities different 2720, degree 2720
+
+== python3 escape.py
+lambda = 0.6: 52 zeros at complex sites, 52 at the real sites
+lambda = 0.6000: 52 zeros, the 34 nearest within distance 10.30, the 18 others with lambda^2 |x| from 3.707 to 56.674
+lambda = 0.4000: 52 zeros, the 34 nearest within distance 18.77, the 18 others with lambda^2 |x| from 4.609 to 75.223
+lambda = 0.2000: 52 zeros, the 34 nearest within distance 17.07, the 18 others with lambda^2 |x| from 4.377 to 86.392
+lambda = 0.1000: 52 zeros, the 34 nearest within distance 16.74, the 18 others with lambda^2 |x| from 4.175 to 89.184
+lambda = 0.0500: 52 zeros, the 34 nearest within distance 16.66, the 18 others with lambda^2 |x| from 4.122 to 89.882
+lambda = 0.0250: 52 zeros, the 34 nearest within distance 16.64, the 18 others with lambda^2 |x| from 4.108 to 90.056
+far zeros: largest |X.X| at unit norm 7.9e-04, smallest norm of the imaginary part of X 0.707
+near zeros: 34 distinct zeros of the charges at rest reached by Newton's method, largest displacement 8.0e-03
+
+== python3 examples.py
+1. second coordinate of the equilibrium near e1, divided by t^(3/2); limit 0.353553
+   t = 1e-02: 0.275671, first coordinate 1 - 0.907829 sqrt t
+   t = 1e-03: 0.326686, first coordinate 1 - 0.969188 sqrt t
+   t = 1e-04: 0.344824, first coordinate 1 - 0.990082 sqrt t
+   t = 1e-05: 0.350769, first coordinate 1 - 0.996846 sqrt t
+2. charges -1, 2 + eta, -1 on a line: equilibria at +-r, r sqrt(eta / 6) tends to 1
+   eta = 1e-01: r = 7.8524, ratio 1.01373
+   eta = 1e-02: r = 24.5289, ratio 1.00139
+   eta = 1e-03: r = 77.4704, ratio 1.00014
+   eta = 1e-04: r = 244.9524, ratio 1.00001
+3. charge 1 at 0 with velocity v e1 and charge -1 at rest at e1 (c = 1)
+   v = 0.40: zero at -10.978 e1, relative residual 0.0e+00, distance times v^2 / 2: 0.8783
+   v = 0.20: zero at -48.495 e1, relative residual 0.0e+00, distance times v^2 / 2: 0.9699
+   v = 0.10: zero at -198.499 e1, relative residual 0.0e+00, distance times v^2 / 2: 0.9925
+   v = 0.05: zero at -798.500 e1, relative residual 2.7e-16, distance times v^2 / 2: 0.9981
+4. charges 1 and -r^2 moving apart with speeds v: zero beyond the small charge
+   t = 0: zero at 100.000, relative residual 1.4e-16
+   t = 1: zero at 101.990, relative residual 2.8e-16
+   t = 2: zero at 103.980, relative residual 1.5e-16
+   speed of the zero 1.9900, in units of c, for r = 0.99 and v = 0.01
+5. third component of the retarded field on the third axis, c = 4, eps = 0.05
+   signs at the 12 points with retarded times -2 pi n +- pi/3, n = 19,...,24: + - + - + - + - + - + -
+   largest relative difference with the formula of the paper: 1.6e-13
+   sign changes of the field for 462 < R < 608, 6 periods: 12
+
+== python3 fixed.py
+N = 16, 32768 sign classes, smallest eigenvalue of C 0.058, Delta = 0.276, constant 1.104
+   t                  2       4       8      16      32      64
+   exact, signs   1.031   1.110   1.138   1.169   1.157   1.143
+   Gaussian       1.009   1.080   1.099   1.108   1.110   1.110
+N = 20, 524288 sign classes, smallest eigenvalue of C 0.050, Delta = 0.254, constant 1.055
+   t                  2       4       8      16      32      64
+   exact, signs   0.969   1.058   1.083   1.092   1.110   1.121
+   Gaussian       0.953   1.025   1.046   1.054   1.060   1.060
+N = 24, 8388608 sign classes, smallest eigenvalue of C 0.053, Delta = 0.232, constant 1.040
+   t                  2       4       8      16      32      64
+   exact, signs   0.959   1.042   1.066   1.073   1.074   1.076
+   Gaussian       0.942   1.013   1.032   1.037   1.041   1.048

@@ -1,0 +1,27 @@
+{
+  "title": "Equilibria of point charges counted over all signs",
+  "description": "<p>We study the equilibrium points of the field of N point charges in space, for all choices of the signs of the charges at once. The signs correspond to the sheets of the complexified distances, and this bounds the total number of equilibria away from the zero set of the sum of the q<sub>i</sub>/r<sub>i</sub><sup>3</sup>, over the 2<sup>N-1</sup> sign patterns, by 2<sup>N-4</sup>(N-1)(9N<sup>2</sup>-27N+34). When one charge dominates there are exactly N-1 equilibria for every sign pattern, the least possible number. With both signs present an equilibrium can be far from the charges. For random signs and sites uniform in the unit ball, the probability of finding one at distance more than t is asymptotic to 8/(&pi;&radic;5 t), when N and t tend to infinity with t = o(&radic;N). We then let the charges move, and use the Maxwell equations. For slow motions each nondegenerate equilibrium persists, displaced at second order in the velocities. It moves with a matrix-weighted combination of the velocities of the charges, and it carries a magnetic field of first order. The number of equilibria is not preserved, however. For charges in uniform motion, with generic positions and velocities, the electric field has 2<sup>N-2</sup>(N-1)(9(N-2)<sup>2</sup>+4) complex zeros, and when the velocities tend to 0 the additional zeros go to infinity, at distances of order c<sup>2</sup>/v<sup>2</sup>.</p><p>The record contains the paper and the Python programs used for the computations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Fable 5.2"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "point charges",
+    "electrostatics",
+    "equilibrium points",
+    "Maxwell conjecture",
+    "complex zeros",
+    "random signs",
+    "Maxwell equations",
+    "moving charges",
+    "monodromy"
+  ]
+}
